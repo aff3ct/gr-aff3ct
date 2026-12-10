@@ -6,7 +6,8 @@
   unpacked bits.
 * Decoder: input float LLRs, output unpacked information bits.
   **AFF3CT convention: LLR = log(P(b=0) / P(b=1)), positive means bit 0.** For BPSK
-  mapping 0 -> +1 on AWGN, LLR = 2y/sigma². With the opposite mapping, negate the LLRs.
+  mapping 0 -> +1 on AWGN, LLR = 2y/sigma². With the opposite mapping (1 -> +1, the one
+  of the GNU Radio FEC blocks and of the GRC example), set `llr_scale` to -1.
 * The decoder works on **several frames per call**, `-F` in the command line as in the
   simulator: its input item is `F * N` LLRs and its output `F * K` bits. Without `-F`,
   the decoder takes at least 16 frames, a whole number of SIMD waves.

@@ -47,6 +47,8 @@ documentation: |-
 
     Input: float LLRs, AFF3CT convention: LLR = log(P(b=0)/P(b=1)), positive means bit 0.
     For BPSK (0 -> +1) on AWGN: LLR = 2y/sigma^2. Output: information bits, unpacked.
+    If the flowgraph maps bit 1 to +1 (soft values positive for a bit 1, as the GNU Radio
+    FEC blocks), set LLR scale to -1.
 
     Two options of the simulator are read in the command line, as in AFF3CT:
       -p 16 (or -p 8): fixed point decoder, faster when the decoder supports it. Default:

@@ -111,7 +111,7 @@ blocks:
     state: enabled
 - name: digital_map_bb_0
   id: digital_map_bb
-  parameters: {affinity: '', alias: '', comment: '', map: '[1, -1]', maxoutbuf: '0',
+  parameters: {affinity: '', alias: '', comment: '', map: '[-1, 1]', maxoutbuf: '0',
     minoutbuf: '0'}
   states:
     bus_sink: false
@@ -252,8 +252,8 @@ blocks:
     state: enabled
 - name: dec
   id: aff3ct_codec_decoder_def
-  parameters: {comment: '', ndim: '1', dim1: '2', dim2: '1', aff3ct_args: '-C LDPC --enc-type LDPC_5G -K 512 -N 1024 --dec-type BP_HORIZONTAL_LAYERED --dec-implem NMS --dec-norm 0.75 --dec-simd INTER -p 16',
-    llr_scale: '1.0'}
+  parameters: {comment: 'LLR scale = -1: the flowgraph maps bit 1 to +1', ndim: '1', dim1: '2', dim2: '1', aff3ct_args: '-C LDPC --enc-type LDPC_5G -K 512 -N 1024 --dec-type BP_HORIZONTAL_LAYERED --dec-implem NMS --dec-norm 0.75 --dec-simd INTER -p 16',
+    llr_scale: '-1.0'}
   states:
     bus_sink: false
     bus_source: false

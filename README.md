@@ -69,7 +69,9 @@ The same line given to the `aff3ct` simulator, with a range of SNR (`-m 1 -M 3`)
 the error rate curve of the code.
 
 The encoder takes unpacked bits (one bit per byte) and the decoder float LLRs, **positive
-for a bit 0**. Give the same command line to both.
+for a bit 0**. With soft values positive for a bit 1, as in most GNU Radio flowgraphs
+(bit 1 sent as +1), negate them: `aff3ct.codec_decoder.make(code, -1.0)`. Give the same
+command line to both.
 
 In GNU Radio Companion: add an *AFF3CT Codec Encoder Definition* and an *AFF3CT Codec
 Decoder Definition* (category AFF3CT) and give their ids to the FEC blocks.

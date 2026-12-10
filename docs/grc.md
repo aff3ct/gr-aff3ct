@@ -47,10 +47,13 @@ a code, and the standard FEC blocks of GNU Radio do the work.
      and 1);
    - the decoder takes soft values (type float) and gives unpacked bits.
 
-The soft values must be LLRs, **positive for a bit 0**. In the example, the BPSK symbols
-are `1 - 2 * bit` and the received samples are multiplied by `2 / sigma^2` before the
-decoder. If your demodulator gives the opposite sign or another scale, set **LLR scale**
-in the decoder definition (a negative value flips the sign).
+The example follows the convention of the GNU Radio FEC blocks: bit 1 is sent as +1
+(BPSK symbols `2 * bit - 1`) and the received samples are multiplied by `2 / sigma^2`,
+which gives soft values **positive for a bit 1**. AFF3CT decoders want LLRs with the
+opposite sign, positive for a bit 0, hence **LLR scale = -1** in the decoder definition
+of the example. Do the same in a flowgraph that maps bit 1 to +1; leave LLR scale to 1
+if your soft values are already positive for a bit 0. LLR scale also sets another scale
+if needed.
 
 ## Several decoders in parallel
 
